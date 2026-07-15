@@ -1,0 +1,95 @@
+# ─── Python ───────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+mlvenv/
+
+# ─── Secrets & local config ───────────────────────────────
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+secrets.json
+*.secret
+*_secret*
+*credentials*
+id_rsa
+id_rsa.*
+id_ed25519
+id_ed25519.*
+
+# ─── IDE / OS ─────────────────────────────────────────────
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+*.code-workspace
+
+# ─── Project runtime data (privacy + size) ────────────────
+# User-uploaded videos and generated job outputs
+webapp/jobs/*
+!webapp/jobs/.gitkeep
+
+# CLI / test pipeline outputs
+outputs/*
+!outputs/.gitkeep
+
+# Sample / local videos (keep folder via .gitkeep)
+videos/*
+!videos/.gitkeep
+
+# MediaPipe model weights (~30 MB) — downloaded by run_project.py
+models/*
+!models/.gitkeep
+
+# Portable Blender install (~1+ GB) — do not commit
+tools/blender-*/
+tools/Blender*/
+tools/*.tar*
+tools/*.zip
+tools/*.dmg
+
+# Misc junk
+test.txt
+*.log
+*.tmp
+*.temp
+.cache/

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Motion Capture Studio</title>
+<link rel="stylesheet" href="/style.css" />
+<script type="importmap">
+{
+  "imports": {
+    "three": "/vendor/three/three.module.js"
+  }
+}
+</script>
+</head>
+<body>
+
+<aside class="sidebar">
+  <header class="brand">
+    <div class="brand-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+        <circle cx="12" cy="4.5" r="2"/>
+        <path d="M12 6.5v5M12 11.5l-3.5 6M12 11.5l3.5 6M12 8.5l-4 2M12 8.5l4 2"/>
+      </svg>
+    </div>
+    <div>
+      <h1>Motion Capture Studio</h1>
+      <p>Video &rarr; Unity animatsiya (FBX)</p>
+    </div>
+  </header>
+
+  <!-- 1. Video -->
+  <section class="card">
+    <div class="card-title"><span class="step-num">1</span> Videoni yuklang</div>
+    <div id="video-drop" class="dropzone">
+      <input type="file" id="video-input" accept=".mp4,.mov,.avi,.mkv,.webm" hidden />
+      <div class="dz-inner" id="video-dz-empty">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 16V4m0 0L7 9m5-5l5 5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+        </svg>
+        <b>Video tanlang</b>
+        <span>yoki shu yerga tashlang &middot; mp4, mov, webm</span>
+      </div>
+      <div class="dz-file hidden" id="video-dz-file">
+        <video id="video-thumb" muted loop playsinline></video>
+        <div class="dz-file-meta">
+          <b id="video-name"></b>
+          <span id="video-size"></span>
+        </div>
+        <button class="dz-clear" id="video-clear" title="Olib tashlash">&times;</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Model -->
+  <section class="card">
+    <div class="card-title"><span class="step-num">2</span> 3D model <em>(ixtiyoriy)</em></div>
+    <p class="card-hint">FBX modelingizni qo'shing — animatsiya shu modelda ko'rsatiladi. Skeleti bo'lmasa ham bo'ladi: skelet avtomatik qo'yiladi, xohlasangiz tana nuqtalarini o'zingiz belgilaysiz (Mixamo uslubida).</p>
+    <div id="model-drop" class="dropzone compact">
+      <input type="file" id="model-input" accept=".fbx" hidden />
+      <div class="dz-inner" id="model-dz-empty">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+          <path d="M3.3 7L12 12l8.7-5M12 22V12"/>
+        </svg>
+        <b>FBX model (T-pozada)</b>
+      </div>
+      <div class="dz-file hidden" id="model-dz-file">
+        <div class="dz-file-meta">
+          <b id="model-name"></b>
+          <span id="model-size"></span>
+        </div>
+        <button class="dz-clear" id="model-clear" title="Olib tashlash">&times;</button>
+      </div>
+    </div>
+    <div id="rig-status" class="rig-status hidden"></div>
+    <button id="model-remap" class="remap-btn hidden">Skeletni moslashtirish</button>
+  </section>
+
+  <!-- 3. Boshlash -->
+  <button id="process-btn" class="primary-btn" disabled>
+    <svg viewBox="0 0 24 24" fill="currentColor" width="18"><path d="M8 5v14l11-7z"/></svg>
+    Animatsiya yaratish
+  </button>
+
+  <!-- Progress -->
+  <section class="card hidden" id="progress-card">
+    <div class="progress-head">
+      <div class="spinner" id="progress-spinner"></div>
+      <div>
+        <b id="progress-stage">Yuklanmoqda...</b>
+        <span id="progress-detail"></span>
+      </div>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+    <ul class="stages" id="stages">
+      <li data-stage="upload">Video yuborilmoqda</li>
+      <li data-stage="pose">Harakatlar aniqlanmoqda (AI)</li>
+      <li data-stage="bvh">Skelet animatsiyasi</li>
+      <li data-stage="fbx">FBX eksport</li>
+    </ul>
+  </section>
+
+  <!-- Natija -->
+  <section class="card hidden" id="result-card">
+    <div class="result-head">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+      <div><b>Tayyor!</b><span id="result-info"></span></div>
+    </div>
+    <div class="dl-row">
+      <a class="dl-btn" id="dl-fbx" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12m0 0l-4-4m4 4l4-4"/><path d="M4 19h16"/></svg>
+        FBX yuklab olish
+      </a>
+      <a class="dl-btn secondary" id="dl-bvh" download>BVH</a>
+    </div>
+  </section>
+
+  <footer class="foot">Lokal ishlaydi &middot; MediaPipe + Blender</footer>
+</aside>
+
+<main class="viewer">
+  <canvas id="canvas"></canvas>
+
+  <!-- Test rejimi (tepa o'ng burchak) -->
+  <label id="test-toggle" class="test-toggle hidden">
+    <input type="checkbox" id="test-mode" />
+    <span class="test-switch"></span>
+    <span class="test-label">Test rejimi — skelet + model</span>
+  </label>
+
+  <!-- Skeletni moslashtirish paneli -->
+  <div class="mark-panel hidden" id="mark-panel">
+    <div class="mark-head">
+      <b>Skeletni moslashtirish</b>
+      <span id="mark-selected">—</span>
+    </div>
+    <p class="mark-hint">
+      Skelet bo'g'inlarini (rangli sharlar) <b>sudrab</b> modelga moslang.
+      Bo'g'inni ushlab ko'chirsangiz, uning butun tarmog'i (masalan yelka bilan
+      birga qo'l) suriladi. Kamerani aylantirish uchun bo'sh joyni sudrang —
+      chuqurlikni shu orqali to'g'rilaysiz. Kulrang sharlar — <b>o'chirilgan</b>
+      suyaklar (standart: bo'yin, bosh, kaftlar, to'piqlar); ularni tanlab yoqishingiz mumkin.
+    </p>
+    <label class="mark-sym">
+      <input type="checkbox" id="mark-symmetry" checked />
+      <span>Simmetriya — chap/o'ng tomonni birga moslash</span>
+    </label>
+    <label class="mark-sym mark-enable hidden" id="mark-enable-wrap">
+      <input type="checkbox" id="mark-enable" />
+      <span>Bu suyakni hisobga olish — <b id="mark-enable-name">—</b></span>
+    </label>
+    <div class="mark-status" id="mark-status"></div>
+    <div class="mark-btns">
+      <button id="mark-auto" title="Bo'g'inlarni avtomatik joylash">Avto joylash</button>
+    </div>
+    <div class="mark-btns">
+      <button id="mark-cancel">Bekor qilish</button>
+      <button id="mark-done" class="primary">Qo'llash</button>
+    </div>
+  </div>
+
+  <div class="viewer-empty" id="viewer-empty">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
+      <circle cx="12" cy="4.5" r="2"/>
+      <path d="M12 6.5v5M12 11.5l-3.5 6M12 11.5l3.5 6M12 8.5l-4 2M12 8.5l4 2"/>
+    </svg>
+    <p>Video yuklab, <b>Animatsiya yaratish</b> tugmasini bosing.<br/>Natija shu yerda jonli ko'rinadi.</p>
+  </div>
+
+  <div class="playbar hidden" id="playbar">
+    <button id="play-btn" class="play-btn">
+      <svg id="icon-pause" viewBox="0 0 24 24" fill="currentColor" width="20"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+      <svg id="icon-play" viewBox="0 0 24 24" fill="currentColor" width="20" class="hidden"><path d="M8 5v14l11-7z"/></svg>
+    </button>
+    <input type="range" id="timeline" min="0" max="1" step="0.001" value="0" />
+    <span class="time" id="time-label">0:00</span>
+    <select id="speed">
+      <option value="0.5">0.5&times;</option>
+      <option value="1" selected>1&times;</option>
+      <option value="1.5">1.5&times;</option>
+      <option value="2">2&times;</option>
+    </select>
+  </div>
+</main>
+
+<script type="module" src="/app.js"></script>
+</body>
+</html>
