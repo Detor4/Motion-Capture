@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 120" role="img" aria-label="Motion capture pipeline">
+  <defs>
+    <linearGradient id="pipeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6366f1"/>
+      <stop offset="50%" stop-color="#8b5cf6"/>
+      <stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="920" height="120" rx="16" fill="#0f172a"/>
+
+  <!-- Pipeline track -->
+  <rect x="40" y="58" width="840" height="4" rx="2" fill="#1e293b"/>
+  <rect x="40" y="58" width="840" height="4" rx="2" fill="url(#pipeGrad)" opacity="0.35"/>
+
+  <!-- Animated flow dot -->
+  <circle r="6" fill="#22d3ee" filter="url(#glow)">
+    <animate attributeName="cx" values="80;200;320;440;560;680;800;80" dur="6s" repeatCount="indefinite"/>
+    <animate attributeName="cy" values="60;60;60;60;60;60;60;60" dur="6s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="1;1;1;1;1;1;0.3;1" dur="6s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Nodes -->
+  <g font-family="system-ui, sans-serif" font-size="11" fill="#e2e8f0" text-anchor="middle">
+    <g transform="translate(80,36)">
+      <rect x="-36" y="-22" width="72" height="44" rx="10" fill="#1e293b" stroke="#6366f1" stroke-width="1.5"/>
+      <text y="4">Video</text>
+    </g>
+    <g transform="translate(200,36)">
+      <rect x="-44" y="-22" width="88" height="44" rx="10" fill="#1e293b" stroke="#7c3aed" stroke-width="1.5"/>
+      <text y="4">MediaPipe</text>
+    </g>
+    <g transform="translate(320,36)">
+      <rect x="-28" y="-22" width="56" height="44" rx="10" fill="#1e293b" stroke="#8b5cf6" stroke-width="1.5"/>
+      <text y="4">BVH</text>
+    </g>
+    <g transform="translate(440,36)">
+      <rect x="-36" y="-22" width="72" height="44" rx="10" fill="#1e293b" stroke="#a855f7" stroke-width="1.5"/>
+      <text y="4">Blender</text>
+    </g>
+    <g transform="translate(560,36)">
+      <rect x="-28" y="-22" width="56" height="44" rx="10" fill="#1e293b" stroke="#06b6d4" stroke-width="1.5"/>
+      <text y="4">FBX</text>
+    </g>
+    <g transform="translate(680,36)">
+      <rect x="-44" y="-22" width="88" height="44" rx="10" fill="#1e293b" stroke="#22d3ee" stroke-width="1.5"/>
+      <text y="4">Three.js</text>
+    </g>
+    <g transform="translate(800,36)">
+      <rect x="-52" y="-22" width="104" height="44" rx="10" fill="#1e293b" stroke="#34d399" stroke-width="1.5"/>
+      <text y="4">Retarget</text>
+    </g>
+  </g>
+
+  <!-- Pulse rings on active nodes -->
+  <circle cx="200" cy="60" r="8" fill="none" stroke="#a78bfa" stroke-width="1.5" opacity="0">
+    <animate attributeName="r" values="8;22" dur="2s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.8;0" dur="2s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="680" cy="60" r="8" fill="none" stroke="#22d3ee" stroke-width="1.5" opacity="0">
+    <animate attributeName="r" values="8;22" dur="2s" begin="1s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.8;0" dur="2s" begin="1s" repeatCount="indefinite"/>
+  </circle>
+
+  <text x="460" y="108" font-family="system-ui, sans-serif" font-size="10" fill="#64748b" text-anchor="middle">
+    Video ’ 3D pose ’ skeleton ’ model retarget
+  </text>
+</svg>

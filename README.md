@@ -1,12 +1,47 @@
+<div align="center">
+
 # Motion Capture Studio
 
-Videodagi odam harakatini **3D skelet animatsiyasiga** aylantirib, uni yuklagan **FBX modelga** retarget qiladigan lokal web ilova.
+**Videodagi odam harakatini 3D skelet animatsiyasiga aylantirib, FBX modelga retarget qiladigan lokal web ilova.**
 
-```
-Video  →  MediaPipe (3D poza)  →  BVH  →  Blender (FBX)  →  Brauzer (Three.js)
-                                                              ↓
-                                              Modelga retarget + skinning
-```
+<br/>
+
+[![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://python.org)
+[![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
+[![MediaPipe](https://img.shields.io/badge/MediaPipe-Pose-4285F4?style=for-the-badge&logo=google&logoColor=white)](https://developers.google.com/mediapipe)
+[![Three.js](https://img.shields.io/badge/Three.js-000000?style=for-the-badge&logo=three.js&logoColor=white)](https://threejs.org)
+[![Blender](https://img.shields.io/badge/Blender-4.x-E87D0D?style=for-the-badge&logo=blender&logoColor=white)](https://blender.org)
+
+<br/>
+
+[![Run locally](https://img.shields.io/badge/▶_Ishga_tushirish-python_run_project.py-6366f1?style=for-the-badge)](#tezkor-start)
+[![Export](https://img.shields.io/badge/Eksport-BVH_·_FBX-06b6d4?style=for-the-badge)](#imkoniyatlar)
+[![API](https://img.shields.io/badge/API-127.0.0.1:8001-22c55e?style=for-the-badge)](#api)
+
+</div>
+
+<br/>
+
+<table>
+<tr>
+<td width="65%">
+
+### Pipeline
+
+<img src="assets/readme-pipeline.svg" alt="Animated motion capture pipeline" width="100%"/>
+
+</td>
+<td width="35%" align="center">
+
+<img src="assets/readme-skeleton.svg" alt="Animated skeleton walk cycle" width="180"/>
+
+<br/>
+
+*33 landmark → 19 joint → retarget*
+
+</td>
+</tr>
+</table>
 
 | | |
 |---|---|
@@ -18,47 +53,91 @@ Video  →  MediaPipe (3D poza)  →  BVH  →  Blender (FBX)  →  Brauzer (Thr
 
 ## Mundarija
 
-1. [Imkoniyatlar](#imkoniyatlar)
-2. [Tezkor start](#tezkor-start)
-3. [Foydalanish](#foydalanish)
-4. [Loyiha tuzilmasi](#loyiha-tuzilmasi)
-5. [Texnologiyalar](#texnologiyalar)
-6. [Pipeline](#pipeline)
-7. [Frontend: viewer va retarget](#frontend-viewer-va-retarget)
-8. [Avto-rig va skinning](#avto-rig-va-skinning)
-9. [Skelet editori](#skelet-editori)
-10. [API](#api)
-11. [Sozlash](#sozlash)
-12. [Cheklovlar](#cheklovlar)
-13. [Muammolar tarixi](#muammolar-tarixi)
+| # | Bo'lim | Qisqa tavsif |
+|---|--------|--------------|
+| 1 | [Imkoniyatlar](#imkoniyatlar) | Video → animatsiya → model |
+| 2 | [Tezkor start](#tezkor-start) | O'rnatish va ishga tushirish |
+| 3 | [Foydalanish](#foydalanish) | UI qadamlari |
+| 4 | [Loyiha tuzilmasi](#loyiha-tuzilmasi) | Fayl va papkalar |
+| 5 | [Texnologiyalar](#texnologiyalar) | Backend / frontend stack |
+| 6 | [Pipeline](#pipeline-1) | Video → BVH → FBX oqimi |
+| 7 | [Frontend](#frontend-viewer-va-retarget) | Viewer, retarget, editor |
+| 8 | [Avto-rig](#avto-rig-va-skinning) | Skeletsiz mesh uchun rig |
+| 9 | [API](#api) | HTTP endpointlar |
+| 10 | [Sozlash](#sozlash) | Port, skinning, defaults |
+| 11 | [Cheklovlar](#cheklovlar) | Nimalar qo'llab-quvvatlanmaydi |
+
+> **Interaktiv bo'limlar** — batafsil ma'lumot uchun ▶ belgisini bosing.
 
 ---
 
 ## Imkoniyatlar
 
-| Bosqich | Natija |
-|---------|--------|
-| Video yuklash | MP4 / MOV / AVI / MKV / WEBM |
-| Poza aniqlash | Har freymda 33 ta MediaPipe 3D landmark |
-| BVH yasash | To‘liq skelet ierarxiyasi + Euler burilishlari |
-| FBX eksport | Blender orqali Unity uslubidagi armature |
-| 3D model | Mixamo yoki skeletsiz mesh (FBX) |
-| Retarget | Video animatsiyasini model suyaklariga o‘tkazish |
-| Avto-rig | Skeletsiz mesh uchun skelet + distance-based skinning |
-| Editor | Bo‘g‘inlarni sudrab moslash, suyaklarni yoqish/o‘chirish |
-| Test mode | Model ustida skelet overlay |
+<table>
+<tr>
+<td>🎬</td>
+<td><strong>Video yuklash</strong></td>
+<td>MP4 / MOV / AVI / MKV / WEBM</td>
+</tr>
+<tr>
+<td>🦴</td>
+<td><strong>Poza aniqlash</strong></td>
+<td>Har freymda 33 ta MediaPipe 3D landmark</td>
+</tr>
+<tr>
+<td>📐</td>
+<td><strong>BVH yasash</strong></td>
+<td>To'liq skelet ierarxiyasi + Euler burilishlari</td>
+</tr>
+<tr>
+<td>📦</td>
+<td><strong>FBX eksport</strong></td>
+<td>Blender orqali Unity uslubidagi armature</td>
+</tr>
+<tr>
+<td>🧍</td>
+<td><strong>3D model</strong></td>
+<td>Mixamo yoki skeletsiz mesh (FBX)</td>
+</tr>
+<tr>
+<td>🎯</td>
+<td><strong>Retarget</strong></td>
+<td>Video animatsiyasini model suyaklariga o'tkazish</td>
+</tr>
+<tr>
+<td>⚙️</td>
+<td><strong>Avto-rig</strong></td>
+<td>Skeletsiz mesh uchun skelet + distance-based skinning</td>
+</tr>
+<tr>
+<td>✏️</td>
+<td><strong>Editor</strong></td>
+<td>Bo'g'inlarni sudrab moslash, suyaklarni yoqish/o'chirish</td>
+</tr>
+<tr>
+<td>🔍</td>
+<td><strong>Test mode</strong></td>
+<td>Model ustida skelet overlay</td>
+</tr>
+</table>
 
 ---
 
 ## Tezkor start
 
-### Talablar
+<details open>
+<summary><strong>📋 Talablar</strong></summary>
+<br/>
 
 - **Python 3.10+**
 - Internet (birinchi marta: pip paketlar + MediaPipe model ~30 MB)
 - **Blender 4.x** — `tools/` ichida portable yoki `PATH` da `blender`
 
-### Ishga tushirish
+</details>
+
+<details open>
+<summary><strong>🚀 Ishga tushirish (bitta buyruq)</strong></summary>
+<br/>
 
 ```bash
 cd MotionCaptureProject
@@ -67,14 +146,18 @@ python run_project.py
 
 Skript avtomatik:
 
-1. Pip paketlarini tekshiradi / o‘rnatadi  
-2. MediaPipe modelini yuklab oladi (`models/`)  
-3. Blender mavjudligini tekshiradi  
-4. Serverni `http://127.0.0.1:8001` da ochadi  
+1. Pip paketlarini tekshiradi / o'rnatadi
+2. MediaPipe modelini yuklab oladi (`models/`)
+3. Blender mavjudligini tekshiradi
+4. Serverni `http://127.0.0.1:8001` da ochadi
 
-To‘xtatish: `Ctrl+C`.
+To'xtatish: `Ctrl+C`.
 
-### Virtualenv
+</details>
+
+<details>
+<summary><strong>🐍 Virtualenv (ixtiyoriy)</strong></summary>
+<br/>
 
 ```bash
 python -m venv .venv
@@ -83,14 +166,18 @@ pip install -r requirements.txt
 python run_project.py
 ```
 
-Agar boshqa venv ochiq bo‘lsa va unda `opencv` / `mediapipe` yo‘q bo‘lsa:
+Agar boshqa venv ochiq bo'lsa va unda `opencv` / `mediapipe` yo'q bo'lsa:
 
 ```bash
 deactivate
 /usr/bin/python run_project.py
 ```
 
-### Blender
+</details>
+
+<details>
+<summary><strong>🎨 Blender sozlash</strong></summary>
+<br/>
 
 Blender topilmasa BVH yasaladi, lekin FBX eksport ishlamaydi. Portable Blender ni [blender.org](https://www.blender.org/download/) dan yuklab `tools/` ga oching:
 
@@ -98,24 +185,49 @@ Blender topilmasa BVH yasaladi, lekin FBX eksport ishlamaydi. Portable Blender n
 tools/blender-4.2.9-linux-x64/
 ```
 
+</details>
+
 ---
 
 ## Foydalanish
 
-1. **Video** ni sidebar ga drag-and-drop qiling yoki tanlang.  
-2. **Animatsiya yaratish** — backend quvuri ishlaydi (progress bar).  
-3. Natija 3D viewerdа skelet animatsiyasi sifatida ko‘rinadi.  
-4. Ixtiyoriy: **3D model (FBX)** yuklang.  
-   - Mixamo / UE / Rigify suyaklari → **nom bo‘yicha** moslanadi.  
-   - Aks holda → **avto-rig** (geometriya + skinning).  
-5. **Skeletni moslashtirish** — bo‘g‘inlarni sudrang, kerakli suyaklarni yoqing/o‘chiring, **Qo‘llash**.  
-6. **Test rejimi** — model + moslangan skelet birga.  
-7. Playbar: play / pause, timeline, tezlik.  
+```mermaid
+flowchart LR
+    A[📹 Video yuklash] --> B[⚡ Animatsiya yaratish]
+    B --> C[🦴 Skelet ko'rinish]
+    C --> D{FBX model?}
+    D -->|Ha| E[🎯 Retarget / Avto-rig]
+    D -->|Yo'q| F[▶️ Playback]
+    E --> G[✏️ Skeletni moslashtirish]
+    G --> H[🔍 Test rejimi]
+    H --> I[💾 BVH / FBX yuklab olish]
+    F --> I
+```
+
+<details open>
+<summary><strong>Qadam-baqadam ko'rsatma</strong></summary>
+<br/>
+
+1. **Video** ni sidebar ga drag-and-drop qiling yoki tanlang.
+2. **Animatsiya yaratish** — backend quvuri ishlaydi (progress bar).
+3. Natija 3D viewerdа skelet animatsiyasi sifatida ko'rinadi.
+4. Ixtiyoriy: **3D model (FBX)** yuklang.
+   - Mixamo / UE / Rigify suyaklari → **nom bo'yicha** moslanadi.
+   - Aks holda → **avto-rig** (geometriya + skinning).
+5. **Skeletni moslashtirish** — bo'g'inlarni sudrang, kerakli suyaklarni yoqing/o'chiring, **Qo'llash**.
+6. **Test rejimi** — model + moslangan skelet birga.
+7. Playbar: play / pause, timeline, tezlik.
 8. Yuklab olish: **BVH** yoki **FBX**.
+
+</details>
 
 ---
 
 ## Loyiha tuzilmasi
+
+<details open>
+<summary><strong>📁 Fayl tuzilmasi</strong></summary>
+<br/>
 
 ```text
 MotionCaptureProject/
@@ -124,7 +236,7 @@ MotionCaptureProject/
 ├── create_bvh_full.py      # Landmark → joint → BVH
 ├── bvh_to_fbx.py           # Blender skripti (BVH → FBX)
 ├── requirements.txt
-├── .gitignore
+├── assets/                 # README animatsiyalari (SVG)
 ├── models/                 # MediaPipe .task (gitignore, avto-yuklanadi)
 ├── tools/                  # Portable Blender (gitignore)
 ├── videos/                 # Lokal namuna videolar (gitignore)
@@ -142,21 +254,29 @@ MotionCaptureProject/
 
 > **Muhim:** `webapp/jobs/`, videolar, model fayllari va Blender `.gitignore` da — GitHub ga tushmaydi.
 
+</details>
+
 ---
 
 ## Texnologiyalar
 
-### Backend
+<details>
+<summary><strong>🐍 Backend</strong></summary>
+<br/>
 
 | Kutubxona | Vazifa |
 |-----------|--------|
-| OpenCV | Videoni freymlab o‘qish |
+| OpenCV | Videoni freymlab o'qish |
 | MediaPipe | `PoseLandmarker` — 3D world landmarks |
 | NumPy / SciPy | Koordinatalar, Savitzky–Golay filtr, Rotation |
 | FastAPI + Uvicorn | HTTP API + static |
 | Blender (tashqi) | Headless BVH → FBX |
 
-### Frontend
+</details>
+
+<details>
+<summary><strong>🌐 Frontend</strong></summary>
+<br/>
 
 | Texnologiya | Vazifa |
 |-------------|--------|
@@ -164,44 +284,58 @@ MotionCaptureProject/
 | FBXLoader | Animatsiya va model yuklash |
 | OrbitControls | Kamera |
 | AnimationMixer | Playback |
-| Vanilla JS (ES modules) | UI — framework yo‘q |
+| Vanilla JS (ES modules) | UI — framework yo'q |
 
 ML model: `pose_landmarker_heavy.task` (Heavy, float16) — birinchi ishga tushirishda avtomatik yuklanadi.
+
+</details>
 
 ---
 
 ## Pipeline
 
-### `pipeline.py`
+<details open>
+<summary><strong>⚙️ pipeline.py — asosiy oqim</strong></summary>
+<br/>
 
 | Funksiya | Vazifa |
 |----------|--------|
 | `video_to_pose3d` | MediaPipe VIDEO mode — `[F, 33, 3]` metrda |
 | `pose3d_to_bvh` | Koordinata aylantirish, filtr, BVH |
 | `bvh_to_fbx` | Blender subprocess |
-| `run_pipeline` | To‘liq oqim + progress callback |
+| `run_pipeline` | To'liq oqim + progress callback |
 | `find_blender` | `tools/blender-*/blender` yoki `PATH` |
 
 **Koordinatalar**
 
-- MediaPipe: Y pastga, Z kameraga  
-- BVH: Y tepaga, Z oldinga → `y *= -1`, `z *= -1`  
+- MediaPipe: Y pastga, Z kameraga
+- BVH: Y tepaga, Z oldinga → `y *= -1`, `z *= -1`
 - Scale: m → sm (`SCALE = 100`), FBX da sm → m (`global_scale=0.01`)
 
 **Silliqlashtirish:** `savgol_filter` (window 9, polyorder 2).
 
-### `create_bvh_full.py`
+</details>
 
-- 33 landmark → 19 joint  
-- Rest (T-poza) ga nisbatan lokal burilishlar  
-- Euler **ZXY**  
+<details>
+<summary><strong>🦴 create_bvh_full.py va bvh_to_fbx.py</strong></summary>
+<br/>
+
+**create_bvh_full.py**
+
+- 33 landmark → 19 joint
+- Rest (T-poza) ga nisbatan lokal burilishlar
+- Euler **ZXY**
 - Root: oyoqlar yerga (`feet_y`)
 
-### `bvh_to_fbx.py`
+**bvh_to_fbx.py**
 
-Bo‘sh sahnа → BVH import → faqat armature FBX (animatsiya bake, Unity uslubi).
+Bo'sh sahnа → BVH import → faqat armature FBX (animatsiya bake, Unity uslubi).
 
-### Skelet ierarxiyasi
+</details>
+
+<details>
+<summary><strong>🌳 Skelet ierarxiyasi</strong></summary>
+<br/>
 
 ```text
 Hips
@@ -212,7 +346,9 @@ Hips
 └── RightUpLeg → RightKnee → RightAnkle → RightToe
 ```
 
-Ta’rif: `JOINT_PARENT` / `JOINT_ORDER` — `rig.js`.
+Ta'rif: `JOINT_PARENT` / `JOINT_ORDER` — `rig.js`.
+
+</details>
 
 ---
 
@@ -220,66 +356,80 @@ Ta’rif: `JOINT_PARENT` / `JOINT_ORDER` — `rig.js`.
 
 Asosiy fayllar: `app.js`, `rig.js`, `index.html`, `style.css`.
 
-### Retarget
+<details>
+<summary><strong>🎯 Retarget algoritmi</strong></summary>
+<br/>
 
-1. Har suyakning **rest world quaternion** i saqlanadi.  
-2. Manba: `delta = currentWorld * restInv`.  
-3. Target: `world = delta * targetRest` → parent local.  
+1. Har suyakning **rest world quaternion** i saqlanadi.
+2. Manba: `delta = currentWorld * restInv`.
+3. Target: `world = delta * targetRest` → parent local.
 4. Hips pozitsiyasi: `tgtHipsY / srcHipsY` scale.
 
-### T-poza muammosi
+</details>
 
-Blender ba’zan rest ni birinchi freym (A-poza) qilib beradi. `buildSourceTPoseRest()` manba skeletini kanonik T-pozaga qayta quradi.
+<details>
+<summary><strong>🧍 T-poza, Mixamo va cheklovlar</strong></summary>
+<br/>
 
-### Mixamo
+**T-poza muammosi** — Blender ba'zan rest ni birinchi freym (A-poza) qilib beradi. `buildSourceTPoseRest()` manba skeletini kanonik T-pozaga qayta quradi.
 
-`normBoneName()`: `mixamorig:Hips`, `mixamorig9Hips` → `hips` — ko‘pincha nom bo‘yicha moslanadi.
+**Mixamo** — `normBoneName()`: `mixamorig:Hips`, `mixamorig9Hips` → `hips` — ko'pincha nom bo'yicha moslanadi.
 
-### Inson-ga o‘xshash cheklovlar
+**Inson-ga o'xshash cheklovlar**
 
-- **Hips:** faqat X (yonga); Y/Z rest da qotadi  
-- **Hips / Spine / Chest:** pitch (X) rest da; roll/yaw ochiq  
+- **Hips:** faqat X (yonga); Y/Z rest da qotadi
+- **Hips / Spine / Chest:** pitch (X) rest da; roll/yaw ochiq
 
 Kod: `TORSO_JOINTS`, `applyRetarget()`.
+
+</details>
 
 ---
 
 ## Avto-rig va skinning
 
-Skeletsiz mesh uchun (`rig.js`):
+<details>
+<summary><strong>⚙️ Skeletsiz mesh uchun avto-rig (rig.js)</strong></summary>
+<br/>
 
-1. `estimateMarkers` / `estimateJoints` — bounding box + antropometriya  
-2. `buildRig` — `THREE.Bone` + `SkinnedMesh`  
-3. Skinning: vertex → eng yaqin suyak segmentlari  
+1. `estimateMarkers` / `estimateJoints` — bounding box + antropometriya
+2. `buildRig` — `THREE.Bone` + `SkinnedMesh`
+3. Skinning: vertex → eng yaqin suyak segmentlari
 
-**Qattiq bog‘lanish** (rezina effekti emas):
+**Qattiq bog'lanish** (rezina effekti emas):
 
-- Asosan eng yaqin bitta suyak  
-- Blend faqat juft suyaklar juda yaqin bo‘lsa (`HARD_RATIO ≈ 1.45`) — asosan bo‘g‘in atrofida  
-- O‘chirilgan suyaklar → eng yaqin yoqilgan ota (`enAnc`)
+- Asosan eng yaqin bitta suyak
+- Blend faqat juft suyaklar juda yaqin bo'lsa (`HARD_RATIO ≈ 1.45`) — asosan bo'g'in atrofida
+- O'chirilgan suyaklar → eng yaqin yoqilgan ota (`enAnc`)
+
+</details>
 
 ---
 
 ## Skelet editori
 
-- Rangli sharlar = bo‘g‘inlar (sudrash: raycast + drag plane)  
-- Ota surilsa — bolalar ham  
-- **Simmetriya**, **Avto joylash**, **Qo‘llash**  
+<details open>
+<summary><strong>✏️ Editor va test rejimi</strong></summary>
+<br/>
+
+- Rangli sharlar = bo'g'inlar (sudrash: raycast + drag plane)
+- Ota surilsa — bolalar ham
+- **Simmetriya**, **Avto joylash**, **Qo'llash**
 - Saqlash: `localStorage` → `joints1:<fayl_nomi>`
 
-### Default o‘chiq suyaklar
+**Default o'chiq suyaklar**
 
 | Suyak | Sabab |
 |-------|--------|
-| `Neck`, `Head` | Shovqinli bo‘lishi mumkin |
+| `Neck`, `Head` | Shovqinli bo'lishi mumkin |
 | `LeftWrist`, `RightWrist` | Meshni haddan tortishi mumkin |
 | `LeftAnkle`, `RightAnkle` | Tizza yetarli |
 
-`Hips` o‘chirib bo‘lmaydi. Kulrang shar = o‘chirilgan.
+`Hips` o'chirib bo'lmaydi. Kulrang shar = o'chirilgan.
 
-### Test rejimi
+**Test rejimi** — model + **moslangan target** skelet overlay (`depthTest: false`). Manba skeleti emas.
 
-Model + **moslangan target** skelet overlay (`depthTest: false`). Manba skeleti emas.
+</details>
 
 ---
 
@@ -297,9 +447,26 @@ Base: `http://127.0.0.1:8001`
 
 `stage`: `queued` → poza/BVH/FBX → `done` / `error`.
 
+<details>
+<summary><strong>📡 Misol: video yuborish (curl)</strong></summary>
+<br/>
+
+```bash
+curl -X POST http://127.0.0.1:8001/api/process \
+  -F "video=@videos/sample.mp4"
+```
+
+Javob: `{ "job_id": "..." }` — keyin `/api/jobs/{job_id}` orqali progress kuzatiladi.
+
+</details>
+
 ---
 
 ## Sozlash
+
+<details>
+<summary><strong>🔧 Skinning, defaults va port</strong></summary>
+<br/>
 
 **Skinning** — `webapp/static/rig.js`:
 
@@ -308,7 +475,7 @@ const HARD_RATIO = 1.45;  // kichikroq = qattiqroq
 const HARD_POW = 4;
 ```
 
-**Default o‘chiq suyaklar** — `webapp/static/app.js`:
+**Default o'chiq suyaklar** — `webapp/static/app.js`:
 
 ```js
 const DEFAULT_DISABLED = [
@@ -331,27 +498,33 @@ Object.keys(localStorage)
   .forEach(k => localStorage.removeItem(k));
 ```
 
+</details>
+
 ---
 
 ## Cheklovlar
 
-- Bitta odam (MediaPipe Pose) — ko‘p odam / barmoqlar alohida track qilinmaydi.  
-- Model taxminan **T-poza** va oldinga qaragan bo‘lsa avto-rig yaxshiroq.  
-- Avto-rig professional weight paint o‘rnini to‘liq bosmaydi.  
-- Blender bo‘lmasa FBX yo‘q (BVH mumkin).  
+| Cheklov | Tafsilot |
+|---------|----------|
+| 👤 Bitta odam | MediaPipe Pose — ko'p odam / barmoqlar alohida track qilinmaydi |
+| 🧍 T-poza | Model taxminan T-poza va oldinga qaragan bo'lsa avto-rig yaxshiroq |
+| 🎨 Weight paint | Avto-rig professional weight paint o'rnini to'liq bosmaydi |
+| 📦 Blender | Blender bo'lmasa FBX yo'q (BVH mumkin) |
 
----
-
-## Muammolar tarixi
+<details>
+<summary><strong>🛠️ Muammolar tarixi</strong></summary>
+<br/>
 
 | Muammo | Yechim |
 |--------|--------|
-| T-poza model qo‘llari A-poza videodan yuqori | `buildSourceTPoseRest` |
+| T-poza model qo'llari A-poza videodan yuqori | `buildSourceTPoseRest` |
 | Mixamo nomlari mos kelmasligi | `normBoneName` + `mixamorig\d*` |
 | Brauzerda eski JS/CSS | FastAPI no-cache middleware |
-| Test overlay o‘lchami | Overlay = target skelet |
-| Mesh “rezina” | Qattiq skinning (`HARD_RATIO`) |
+| Test overlay o'lchami | Overlay = target skelet |
+| Mesh "rezina" | Qattiq skinning (`HARD_RATIO`) |
 | Bel liqillashi | Hips Y/Z lock + torso pitch lock |
+
+</details>
 
 ---
 
@@ -364,10 +537,22 @@ python run_project.py
 # Faqat dependency
 pip install -r requirements.txt
 
-# Serverni to‘g‘ridan-to‘g‘ri
+# Serverni to'g'ridan-to'g'ri
 uvicorn webapp.server:app --host 127.0.0.1 --port 8001
 ```
 
 ---
 
-**Motion Capture Studio** — video → 3D odam animatsiyasi → modelga moslash uchun lokal toolchain.
+<div align="center">
+
+<br/>
+
+**Motion Capture Studio**
+
+*Video → 3D odam animatsiyasi → modelga moslash*
+
+<br/>
+
+<img src="assets/readme-pipeline.svg" alt="Pipeline animation" width="600"/>
+
+</div>
