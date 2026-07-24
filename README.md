@@ -22,26 +22,15 @@
 
 <br/>
 
-<table>
-<tr>
-<td width="65%">
-
 ### Pipeline
 
-<img src="assets/readme-pipeline.svg" alt="Animated motion capture pipeline" width="100%"/>
+<p align="center">
+  <img src="./assets/readme-pipeline.svg" width="640" alt="Animated motion capture pipeline"/>
+  &nbsp;&nbsp;
+  <img src="./assets/readme-skeleton.svg" width="160" alt="Animated skeleton walk cycle"/>
+</p>
 
-</td>
-<td width="35%" align="center">
-
-<img src="assets/readme-skeleton.svg" alt="Animated skeleton walk cycle" width="180"/>
-
-<br/>
-
-*33 landmark → 19 joint → retarget*
-
-</td>
-</tr>
-</table>
+<p align="center"><em>33 landmark → 19 joint → retarget</em></p>
 
 | | |
 |---|---|
@@ -553,6 +542,6 @@ uvicorn webapp.server:app --host 127.0.0.1 --port 8001
 
 <br/>
 
-<img src="assets/readme-pipeline.svg" alt="Pipeline animation" width="600"/>
+<img src="./assets/readme-pipeline.svg" alt="Pipeline animation" width="600"/>
 
 </div>
