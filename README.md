@@ -25,9 +25,9 @@
 ### Pipeline
 
 <p align="center">
-  <img src="./assets/readme-pipeline.svg" width="640" alt="Animated motion capture pipeline"/>
+  <img src="assets/readme-pipeline.gif" width="640" alt="Animated motion capture pipeline"/>
   &nbsp;&nbsp;
-  <img src="./assets/readme-skeleton.svg" width="160" alt="Animated skeleton walk cycle"/>
+  <img src="assets/readme-skeleton.gif" width="160" alt="Animated skeleton walk cycle"/>
 </p>
 
 <p align="center"><em>33 landmark → 19 joint → retarget</em></p>
@@ -225,7 +225,7 @@ MotionCaptureProject/
 ├── create_bvh_full.py      # Landmark → joint → BVH
 ├── bvh_to_fbx.py           # Blender skripti (BVH → FBX)
 ├── requirements.txt
-├── assets/                 # README animatsiyalari (SVG)
+├── assets/                 # README animatsiyalari (GIF)
 ├── models/                 # MediaPipe .task (gitignore, avto-yuklanadi)
 ├── tools/                  # Portable Blender (gitignore)
 ├── videos/                 # Lokal namuna videolar (gitignore)
@@ -542,6 +542,6 @@ uvicorn webapp.server:app --host 127.0.0.1 --port 8001
 
 <br/>
 
-<img src="./assets/readme-pipeline.svg" alt="Pipeline animation" width="600"/>
+<img src="assets/readme-pipeline.gif" alt="Pipeline animation" width="600"/>
 
 </div>
